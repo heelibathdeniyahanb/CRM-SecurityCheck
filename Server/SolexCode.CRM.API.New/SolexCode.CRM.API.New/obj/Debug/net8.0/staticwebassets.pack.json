@@ -1,0 +1,33 @@
+{
+  "Files": [
+    {
+      "Id": "C:\\Users\\LAPMART\\Documents\\NimashabhNewCloneFolder\\SolexCodeCRMNew\\Server\\SolexCode.CRM.API.New\\SolexCode.CRM.API.New\\wwwroot\\upload\\image\\OIP.jpg",
+      "PackagePath": "staticwebassets\\upload\\image\\OIP.jpg"
+    },
+    {
+      "Id": "C:\\Users\\LAPMART\\Documents\\NimashabhNewCloneFolder\\SolexCodeCRMNew\\Server\\SolexCode.CRM.API.New\\SolexCode.CRM.API.New\\wwwroot\\upload\\image\\me.jpg",
+      "PackagePath": "staticwebassets\\upload\\image\\me.jpg"
+    },
+    {
+      "Id": "C:\\Users\\LAPMART\\Documents\\NimashabhNewCloneFolder\\SolexCodeCRMNew\\Server\\SolexCode.CRM.API.New\\SolexCode.CRM.API.New\\wwwroot\\upload\\image\\person.jpg",
+      "PackagePath": "staticwebassets\\upload\\image\\person.jpg"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.SolexCode.CRM.API.New.Microsoft.AspNetCore.StaticWebAssets.props",
+      "PackagePath": "build\\Microsoft.AspNetCore.StaticWebAssets.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.build.SolexCode.CRM.API.New.props",
+      "PackagePath": "build\\SolexCode.CRM.API.New.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.buildMultiTargeting.SolexCode.CRM.API.New.props",
+      "PackagePath": "buildMultiTargeting\\SolexCode.CRM.API.New.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.buildTransitive.SolexCode.CRM.API.New.props",
+      "PackagePath": "buildTransitive\\SolexCode.CRM.API.New.props"
+    }
+  ],
+  "ElementsToRemove": []
+}

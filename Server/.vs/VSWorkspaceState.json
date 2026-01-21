@@ -1,0 +1,14 @@
+{
+  "ExpandedNodes": [
+    "",
+    "\\SolexCode.CRM.API.New",
+    "\\SolexCode.CRM.API.New\\SolexCode.CRM.API.New",
+    "\\SolexCode.CRM.API.New\\SolexCode.CRM.API.New\\Controllers",
+    "\\SolexCode.CRM.API.New\\SolexCode.CRM.API.New\\Data",
+    "\\SolexCode.CRM.API.New\\SolexCode.CRM.API.New\\Dtos",
+    "\\SolexCode.CRM.API.New\\SolexCode.CRM.API.New\\Migrations",
+    "\\SolexCode.CRM.API.New\\SolexCode.CRM.API.New\\Models"
+  ],
+  "SelectedNode": "\\SolexCode.CRM.API.New\\SolexCode.CRM.API.New\\Controllers\\ChatController.cs",
+  "PreviewInSolutionExplorer": false
+}
