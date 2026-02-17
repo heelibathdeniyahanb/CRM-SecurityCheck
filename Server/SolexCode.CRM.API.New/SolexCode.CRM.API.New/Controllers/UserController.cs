@@ -177,6 +177,25 @@ namespace SolexCode.CRM.API.New.Controllers
             return user;
         }
 
+
+        private async System.Threading.Tasks.Task ApplyProgressiveDelay(User user)
+        {
+            int delaySeconds = user.FailedLoginAttempts switch
+            {
+                1 => 0,    // 1st failed attempt: no delay
+                2 => 2,    // 2nd failed attempt: 2-second delay
+                3 => 5,    // 3rd failed attempt: 5-second delay
+                4 => 10,   // 4th failed attempt: 10-second delay
+                _ => 0     // 5th failed attempt or more: account locked, delay not needed
+            };
+
+            if (delaySeconds > 0)
+            {
+                await System.Threading.Tasks.Task.Delay(delaySeconds * 1000); // server-side delay
+            }
+        }
+
+
         // Login method and data get according to id
         [HttpPost("login")]
         public async Task<IActionResult> Login(LoginRequest loginRequest)
@@ -191,10 +210,56 @@ namespace SolexCode.CRM.API.New.Controllers
                     return NotFound("User not found.");
                 }
 
+                if (user.LockoutEndTime != null && user.LockoutEndTime > DateTime.UtcNow)
+                {
+                    var remainingMinutes =
+                        (int)(user.LockoutEndTime.Value - DateTime.UtcNow).TotalMinutes;
+
+                    return BadRequest(new
+                    {
+                        message = "Account is locked due to multiple failed login attempts.",
+                        remainingLockoutMinutes = remainingMinutes
+                    });
+                }
+
                 if (!BCrypt.Net.BCrypt.Verify(loginRequest.Password, user.Password))
                 {
-                    return BadRequest("Invalid password.");
+                    user.FailedLoginAttempts++;
+
+                    // Apply progressive delay
+                    await ApplyProgressiveDelay(user);
+
+                    if (user.FailedLoginAttempts >= 5)
+                    {
+                        user.LockoutEndTime = DateTime.UtcNow.AddMinutes(30);
+
+                        await _emailController.SendAccountLockedEmail(
+                            user.Email,
+                            HttpContext.Connection.RemoteIpAddress?.ToString()
+                        );
+                    }
+
+                    await _context.SaveChangesAsync();
+
+                    return BadRequest(new
+                    {
+                        message = "Invalid password",
+                        failedAttempts = user.FailedLoginAttempts,
+                        delaySeconds = user.FailedLoginAttempts switch
+                        {
+                            1 => 0,
+                            2 => 2,
+                            3 => 5,
+                            4 => 10,
+                            _ => 0
+                        }
+                    });
+
                 }
+                user.FailedLoginAttempts = 0;
+                user.LockoutEndTime = null;
+                await _context.SaveChangesAsync();
+
 
                 // Create claims for the user
                 var claims = new[]

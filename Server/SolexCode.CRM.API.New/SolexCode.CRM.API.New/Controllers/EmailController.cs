@@ -157,5 +157,56 @@ namespace SolexCode.CRM.API.New.Controllers
 
             await SendEmail(subject, body, new string[] { email }, new List<IFormFile>());
         }
+
+        [HttpPost]
+        [Route("SendAccountLockedEmail")]
+        public async Task<IActionResult> SendAccountLockedEmail(
+    [FromForm] string email,
+    [FromForm] string ipAddress)
+        {
+            var user = await _context.Users.FirstOrDefaultAsync(u => u.Email == email);
+
+            if (user == null)
+            {
+                return NotFound("User not found");
+            }
+
+            var lockTime = DateTime.UtcNow;
+            var unlockTime = lockTime.AddMinutes(30);
+
+            string subject = "⚠️ Account Locked Due to Multiple Failed Login Attempts";
+
+            string body = $@"
+        <h3>Security Alert</h3>
+        <p>Dear {user.FullName},</p>
+
+        <p>Your SolexCode account has been <b>temporarily locked</b> due to multiple failed login attempts.</p>
+
+        <p><b>Details:</b></p>
+        <ul>
+            <li><b>Time:</b> {lockTime:yyyy-MM-dd HH:mm} UTC</li>
+            <li><b>IP Address:</b> {ipAddress}</li>
+            <li><b>Lockout Duration:</b> 30 minutes</li>
+        </ul>
+
+        <p>You will be able to log in again after:</p>
+        <p><b>{unlockTime:yyyy-MM-dd HH:mm} UTC</b></p>
+
+        <p>If this was <b>not you</b>, please contact the IT Help Desk immediately.</p>
+
+        <br/>
+        <p>— SolexCode Security Team</p>
+    ";
+
+            await SendEmail(
+                subject,
+                body,
+                new string[] { email },
+                new List<IFormFile>()
+            );
+
+            return Ok("Account lock notification email sent");
+        }
+
     }
 }

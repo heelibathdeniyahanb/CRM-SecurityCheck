@@ -17,11 +17,11 @@ namespace SolexCode.CRM.API.New.Migrations
                 type: "int",
                 nullable: true);
 
-            migrationBuilder.AddColumn<int>(
-                name: "NewLeadId1",
-                table: "Invoice",
-                type: "int",
-                nullable: true);
+            //migrationBuilder.AddColumn<int>(
+            //    name: "NewLeadId1",
+            //    table: "Invoice",
+            //    type: "int",
+            //    nullable: true);
 
             migrationBuilder.AddColumn<int>(
                 name: "UserId",
@@ -60,10 +60,10 @@ namespace SolexCode.CRM.API.New.Migrations
                 table: "Invoice",
                 column: "NewLeadId");
 
-            migrationBuilder.CreateIndex(
-                name: "IX_Invoice_NewLeadId1",
-                table: "Invoice",
-                column: "NewLeadId1");
+            //migrationBuilder.CreateIndex(
+            //    name: "IX_Invoice_NewLeadId1",
+            //    table: "Invoice",
+            //    column: "NewLeadId1");
 
             migrationBuilder.CreateIndex(
                 name: "IX_Invoice_UserId",
@@ -83,12 +83,12 @@ namespace SolexCode.CRM.API.New.Migrations
                 principalColumn: "Id",
                 onDelete: ReferentialAction.SetNull);
 
-            migrationBuilder.AddForeignKey(
-                name: "FK_Invoice_NewLeads_NewLeadId1",
-                table: "Invoice",
-                column: "NewLeadId1",
-                principalTable: "NewLeads",
-                principalColumn: "Id");
+            //migrationBuilder.AddForeignKey(
+            //    name: "FK_Invoice_NewLeads_NewLeadId1",
+            //    table: "Invoice",
+            //    column: "NewLeadId1",
+            //    principalTable: "NewLeads",
+            //    principalColumn: "Id");
 
             migrationBuilder.AddForeignKey(
                 name: "FK_Invoice_Users_UserId",
@@ -106,9 +106,9 @@ namespace SolexCode.CRM.API.New.Migrations
                 name: "FK_Invoice_NewLeads_NewLeadId",
                 table: "Invoice");
 
-            migrationBuilder.DropForeignKey(
-                name: "FK_Invoice_NewLeads_NewLeadId1",
-                table: "Invoice");
+            //migrationBuilder.DropForeignKey(
+            //    name: "FK_Invoice_NewLeads_NewLeadId1",
+            //    table: "Invoice");
 
             migrationBuilder.DropForeignKey(
                 name: "FK_Invoice_Users_UserId",
@@ -121,9 +121,9 @@ namespace SolexCode.CRM.API.New.Migrations
                 name: "IX_Invoice_NewLeadId",
                 table: "Invoice");
 
-            migrationBuilder.DropIndex(
-                name: "IX_Invoice_NewLeadId1",
-                table: "Invoice");
+            //migrationBuilder.DropIndex(
+            //    name: "IX_Invoice_NewLeadId1",
+            //    table: "Invoice");
 
             migrationBuilder.DropIndex(
                 name: "IX_Invoice_UserId",
@@ -133,9 +133,9 @@ namespace SolexCode.CRM.API.New.Migrations
                 name: "NewLeadId",
                 table: "Invoice");
 
-            migrationBuilder.DropColumn(
-                name: "NewLeadId1",
-                table: "Invoice");
+            //migrationBuilder.DropColumn(
+            //    name: "NewLeadId1",
+            //    table: "Invoice");
 
             migrationBuilder.DropColumn(
                 name: "UserId",
