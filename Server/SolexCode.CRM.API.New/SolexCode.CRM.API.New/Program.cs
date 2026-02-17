@@ -1,12 +1,17 @@
-using Microsoft.EntityFrameworkCore;
-using SolexCode.CRM.API.New.Data;
+using DotNetEnv;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
-using System.Text;
 using SolexCode.CRM.API.New.Controllers;
-using SolexCode.CRM.API.New.Services;
+using SolexCode.CRM.API.New.Data;
 using SolexCode.CRM.API.New.Hub;
+using SolexCode.CRM.API.New.Services;
+using System;
+using System.Text;
 using System.Text.Json.Serialization;
+
+Env.Load(); // Loads the .env file into environment variables
+
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -43,7 +48,10 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
         };
     });
 
-builder.Services.AddDbContext<DatabaseContext>(d => d.UseSqlServer(builder.Configuration.GetConnectionString("Solex")));
+//builder.Services.AddDbContext<DatabaseContext>(d => d.UseSqlServer(builder.Configuration.GetConnectionString("Solex")));
+var connectionString = Environment.GetEnvironmentVariable("DB_CONNECTION");
+builder.Services.AddDbContext<DatabaseContext>(options =>
+    options.UseSqlServer(connectionString));
 
 // Add authorization
 builder.Services.AddAuthorization();

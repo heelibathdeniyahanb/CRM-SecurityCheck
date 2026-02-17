@@ -369,6 +369,27 @@
   },
   {
     "ContainingType": "SolexCode.CRM.API.New.Controllers.EmailController",
+    "Method": "SendAccountLockedEmail",
+    "RelativePath": "api/Email/SendAccountLockedEmail",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "email",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "ipAddress",
+        "Type": "System.String",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "SolexCode.CRM.API.New.Controllers.EmailController",
     "Method": "SendDeletionNotification",
     "RelativePath": "api/Email/SendDeletionNotification",
     "HttpMethod": "POST",
@@ -1864,6 +1885,7 @@
         ],
         "StatusCode": 200
       }
-    ]
+    ],
+    "EndpointName": "GetWeatherForecast"
   }
 ]

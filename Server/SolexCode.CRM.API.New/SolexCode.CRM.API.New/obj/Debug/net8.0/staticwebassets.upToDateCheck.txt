@@ -1,0 +1,3 @@
+wwwroot\upload\image\me.jpg
+wwwroot\upload\image\OIP.jpg
+wwwroot\upload\image\person.jpg

@@ -43,5 +43,10 @@ namespace SolexCode.CRM.API.New.Models
 
         public ICollection<NewLead> NewLeads { get; set; }
         //public ICollection<NewLeadClient> NewLeadClients { get; set; }
+
+        public int FailedLoginAttempts { get; set; } = 0;
+
+        public DateTime? LockoutEndTime { get; set; }
+
     }
 }

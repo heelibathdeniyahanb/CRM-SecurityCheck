@@ -1,0 +1,1 @@
+êRzC:\Users\LAPMART\Desktop\CRM-SecurityCheck\Server\SolexCode.CRM.API.New\SolexCode.CRM.API.New\SolexCode.CRM.API.New.csproj¢net8.0ÚCSharp12
